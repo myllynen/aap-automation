@@ -58,7 +58,7 @@ tbd_controller_execution_environments_org_default:
     organization: Default
     state: absent
 
-tbd_eda_credentials_org_default:
+eda_credentials_org_default:
   - name: Hub Decision Environment Container Registry
     organization: Default
     credential_type: Container Registry
