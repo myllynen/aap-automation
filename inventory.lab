@@ -195,6 +195,7 @@ eda_redis_username=eda
 eda_redis_password=Foobar_12
 
 eda_extra_settings=[{"setting": "ENHANCED_INPUT_VALIDATION_ENABLED", "value": True}]
+# https://redhat.atlassian.net/browse/AAP-103764
 eda_safe_plugins=["ansible.eda.alertmanager", "ansible.eda.pg_listener", "ansible.eda.webhook"]
 
 # AAP Automation Metrics Service
