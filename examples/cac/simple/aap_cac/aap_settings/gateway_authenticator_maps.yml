@@ -2,8 +2,6 @@
 # AAP gateway configuration - authentication mappings
 #
 
-gateway_authenticator_maps_secure_logging: false
-
 # AD/LDAP mapping example
 # See organization.yml and teams.yml in aap_cac/org_test
 

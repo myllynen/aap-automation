@@ -2,6 +2,8 @@
 # AAP organization - controller configuration - refresh Red Hat Automation Hub token
 #
 
+controller_configuration_credentials_secure_logging: false
+
 # NB. This is safe to run from several environments in parallel
 
 # Uses Generic API Token controller credential type

@@ -2,6 +2,8 @@
 # AAP organization - controller configuration - notifier examples
 #
 
+controller_configuration_notifications_secure_logging: false
+
 controller_notifications_org_test_notifier_examples:
   - name: Test Org - Webhook Notifier
     description: Example webhook notifier
