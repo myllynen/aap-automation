@@ -28,7 +28,7 @@ controller_projects_org_test_gitops:
     scm_type: git
     scm_url: https://github.com/myllynen/aap-automation.git
     # scm_credential: Test Org - SCM Credential
-    # scm_branch: "{{ aap_env }}"
+    # scm_branch: "{{ aap_env | replace('_', '-') }}"
     scm_branch: master
     scm_clean: false
     scm_update_on_launch: true
