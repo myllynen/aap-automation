@@ -30,7 +30,9 @@
         groups: aap_execution_nodes
         name: "{{ item }}"
       changed_when: false
-      loop: "{{ aap_instances | selectattr('node_type', 'ne', 'control') | map(attribute='hostname') }}"
+      loop: "{{ aap_instances
+                | selectattr('node_type', 'ne', 'control')
+                | map(attribute='hostname') }}"
 
 - name: Pull execution environments to execution nodes
   hosts: aap_execution_nodes
@@ -64,7 +66,7 @@
       - custom/custom-aap-gitops:latest
       - custom/custom-base-rhel9:latest
       - custom/custom-full-rhel9:latest
-      # - ansible-automation-platform-27/ee-minimal-rhel9:latest
+      # - ansible-automation-platform-27/ee-minimal-rhel9:2.18
       # - ansible-automation-platform-27/ee-supported-rhel9:latest
 
   tasks:
