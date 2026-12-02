@@ -22,7 +22,9 @@ hub_namespaces:
   - name: myllynen
     company: myllynen
     email: myllynen@redhat.com
-    avatar_url: https://avatars.githubusercontent.com/u/24413632
+    avatar_url: >-
+      {{ 'https://avatars.githubusercontent.com/u/24413632'
+           if aap_initial_config | default(false) | bool else omit }}
     description: Collections from myllynen's GitHub repositories
 
 # This is mutually exclusive with hub_custom_collections
@@ -123,11 +125,11 @@ hub_collection_remotes:
       - name: ansible.mcp_builder
         version: '>=1.0.3'
       - name: infra.aap_configuration
-        version: '>=4.11.1'
+        version: '>=4.12.0'
       - name: infra.aap_configuration_extended
-        version: '>=4.13.0'
+        version: '>=4.13.2'
       - name: infra.aap_utilities
-        version: '>=4.0.0'
+        version: '>=4.1.0'
       - name: infra.ee_utilities
         version: '>=4.6.0'
       - name: infra.lvm_snapshots
