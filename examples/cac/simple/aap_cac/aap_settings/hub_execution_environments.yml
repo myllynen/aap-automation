@@ -22,6 +22,31 @@ hub_ee_registries:
     wait: true
 
 hub_ee_repositories:
+  - name: ansible-automation-platform/ee-minimal-rhel9
+    registry: redhat
+    upstream_name: ansible-automation-platform/ee-minimal-rhel9
+    include_tags:
+      - '2.16'
+      - '2.18'
+    sync: "{{ hub_sync_execution_environments | default(false) }}"
+    wait: true
+
+  - name: ansible-automation-platform-27/de-minimal-rhel9
+    registry: redhat
+    upstream_name: ansible-automation-platform-27/de-minimal-rhel9
+    include_tags:
+      - latest
+    sync: "{{ hub_sync_execution_environments | default(false) }}"
+    wait: true
+
+  - name: ansible-automation-platform-27/de-supported-rhel9
+    registry: redhat
+    upstream_name: ansible-automation-platform-27/de-supported-rhel9
+    include_tags:
+      - latest
+    sync: "{{ hub_sync_execution_environments | default(false) }}"
+    wait: true
+
   - name: ansible-automation-platform-27/ee-minimal-rhel9
     registry: redhat
     upstream_name: ansible-automation-platform-27/ee-minimal-rhel9
@@ -36,14 +61,5 @@ hub_ee_repositories:
     upstream_name: ansible-automation-platform-27/ee-supported-rhel9
     include_tags:
       - latest
-    sync: "{{ hub_sync_execution_environments | default(false) }}"
-    wait: true
-
-  - name: ansible-automation-platform/ee-minimal-rhel9
-    registry: redhat
-    upstream_name: ansible-automation-platform/ee-minimal-rhel9
-    include_tags:
-      - '2.16'
-      - '2.18'
     sync: "{{ hub_sync_execution_environments | default(false) }}"
     wait: true

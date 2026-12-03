@@ -1,0 +1,95 @@
+---
+- name: Pull DEs to AAP EDA worker nodes
+  hosts: all
+  connection: local
+  become: false
+  gather_facts: false
+  vars:
+    hostname: "{{ aap_hostname | regex_replace('^https?://', '') }}"
+
+    # These should come from vault
+    # use either or, prefer token
+    # username: "{{ aap_username }}"
+    # Tokens do not work for the time being with PAH,
+    # https://redhat.atlassian.net/browse/AAPRFE-2386
+    # password: "{{ aap_password }}"
+    token: "{{ aap_token }}"
+
+  tasks:
+    - name: Get list of AAP service nodes
+      ansible.builtin.set_fact:
+        #    host=hostname, username=username, password=password, verify_ssl=false,
+        service_nodes: >-
+          {{ query('ansible.platform.gateway_api', 'api/gateway/v1/service_nodes/',
+             host=hostname, oauth_token=token, verify_ssl=false,
+             query_params={'order_by': 'address'},
+             return_all=true, max_objects=10000) }}
+
+    - name: Add EDA worker nodes to new host group
+      ansible.builtin.add_host:
+        groups: eda_worker_nodes
+        name: "{{ item }}"
+      changed_when: false
+      loop: "{{ service_nodes
+                | selectattr('tags', 'in', ['eda-worker', 'eda-hybrid'])
+                | map(attribute='address') }}"
+
+- name: Pull decicision environments to EDA worker nodes
+  hosts: eda_worker_nodes
+  become: false
+  gather_facts: false
+  vars:
+    hostname: "{{ aap_hostname | regex_replace('^https?://', '') }}"
+
+    # These should come from vault
+    # use either or, prefer token
+    username: "{{ aap_username }}"
+    # Tokens do not work for the time being with PAH,
+    # https://redhat.atlassian.net/browse/AAPRFE-2386
+    # password: "{{ aap_token }}"
+    password: "{{ aap_password }}"
+
+    # AAP admin user
+    ansible_user: admin
+    # AAP admin home
+    admin_home: /home/{{ ansible_user }}
+
+    # Skip registry login if not needed
+    images_public: true
+
+    # List of AAP EDA DE images to remove on worker nodes
+    # NB. Do not remove the managed DE images
+    aap_eda_de_remove: []
+
+    # List of AAP EDA DE images to pull on worker nodes
+    aap_eda_de_pull: []
+      # - custom/custom-de-base-rhel9:latest
+      # - ansible-automation-platform-27/de-minimal-rhel9:latest
+      # - ansible-automation-platform-27/de-supported-rhel9:latest
+
+  tasks:
+    - name: Login to AAP automation hub container registry
+      containers.podman.podman_login:
+        registry: "{{ hostname }}"
+        username: "{{ username }}"
+        password: "{{ password }}"
+        tlsverify: false
+      when: not images_public | bool
+
+    - name: Remove DE images
+      environment:
+        CONTAINERS_STORAGE_CONF: "{{ admin_home }}/aap/containers/storage.conf"
+      containers.podman.podman_image:
+        name: "{{ item }}"
+        state: absent
+      loop: "{{ aap_eda_de_remove }}"
+
+    - name: Pull DE images
+      environment:
+        CONTAINERS_STORAGE_CONF: "{{ admin_home }}/aap/containers/storage.conf"
+      containers.podman.podman_image:
+        name: "{{ hostname + '/' + item | split(':') | first }}"
+        tag: "{{ item | split(':') | last }}"
+        force: true
+        tlsverify: false
+      loop: "{{ aap_eda_de_pull }}"

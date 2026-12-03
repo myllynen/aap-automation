@@ -1,0 +1,119 @@
+#
+# AAP organization - EDA configuration - EDA examples
+#
+
+eda_configuration_credentials_secure_logging: false
+
+eda_configuration_projects_loop_delay: 5
+eda_configuration_rulebook_activations_loop_delay: 5
+
+eda_credentials_org_test_examples:
+  - name: Test Org - EDA - AAP Event Credential
+    organization: Test Org
+    credential_type: Red Hat Ansible Automation Platform
+    inputs:
+      host: https://{{ aap_hostname | regex_replace('^https?://', '') }}/api/controller/
+      oauth_token: "{{ aap_token }}"
+      verify_ssl: "{{ aap_validate_certs }}"
+
+  - name: Test Org - EDA - Automation Hub Container Registry
+    organization: Test Org
+    credential_type: Container Registry
+    inputs:
+      host: "{{ aap_hostname | regex_replace('^https?://', '') }}"
+      # Tokens do not work for the time being with PAH,
+      # https://redhat.atlassian.net/browse/AAPRFE-2386
+      username: "{{ aap_username | default('admin', true) }}"
+      password: "{{ aap_password | default('Foobar_12') }}"
+      verify_ssl: "{{ aap_validate_certs }}"
+
+  - name: Test Org - EDA - SCM Credential
+    organization: Test Org
+    credential_type: Source Control
+    inputs:
+      username: x-access-token
+      password: "{{ eda_scm_token | default('Foobar_12') }}"
+
+  - name: Test Org - EDA - Event Stream Credential
+    organization: Test Org
+    credential_type: Token Event Stream
+    inputs:
+      auth_type: token
+      http_header_key: Authorization
+      token: "{{ eda_stream_token | default('Foobar_12') }}"
+
+  - name: Test Org - EDA - Generic Event Credential
+    organization: Test Org
+    credential_type: Generic Event Credential
+    inputs:
+      generic_client_secret: "{{ eda_generic_client_secret | default('Foobar_12') }}"
+
+eda_decision_environments_org_test_examples:
+  - name: Test Org - EDA - Custom Base DE
+    organization: Test Org
+    # credential: Test Org - EDA - Automation Hub Container Registry
+    # image_url: "{{ aap_hostname | regex_replace('^https?://', '') }}/custom/custom-de-base-rhel9"
+    image_url: "{{ aap_hostname | regex_replace('^https?://', '') }}/ansible-automation-platform-27/de-supported-rhel9:latest"
+    pull_policy: never
+
+eda_event_streams_org_test_examples:
+  - name: Test Org - EDA - Test Event Stream
+    organization: Test Org
+    credential_name: Test Org - EDA - Event Stream Credential
+    headers: '*'
+    forward_events: true
+
+# https://github.com/redhat-cop/infra.aap_configuration/issues/1507
+eda_projects_org_test_examples:
+  - name: Test Org - EDA - Test Project
+    description: Project for EDA testing
+    organization: Test Org
+    scm_url: https://github.com/myllynen/autotest.git
+    # scm_credential: Test Org - EDA - SCM Credential
+    update_revision_on_launch: false
+    sync: "{{ aap_scm_update_projects | default(false) }}"
+
+# https://github.com/redhat-cop/infra.aap_configuration/issues/1509
+eda_rulebook_activations_org_test_examples:
+  - name: Test Org - EDA - Event Stream Activation
+    description: Rulebook event stream activation
+    organization: Test Org
+    event_streams:
+      - source_name: Monitor webhooks
+        event_stream: Test Org - EDA - Test Event Stream
+    eda_credentials:
+      - Test Org - EDA - AAP Event Credential
+    # k8s_service_name: ""
+    decision_environment: Test Org - EDA - Custom Base DE
+    project: Test Org - EDA - Test Project
+    rulebook: webhook.yml
+    enabled: true
+    restart_policy: on-failure
+    restart_on_project_update: true
+    extra_vars:
+      message: Message from activation
+    log_level: error
+    # skip_audit_events: false
+    enable_persistence: false
+    # rule_engine_credential: Test Org - EDA - Persistent Store Credential
+
+  - name: Test Org - EDA - Webhook Activation
+    description: Rulebook webhook activation
+    organization: Test Org
+    event_streams: []
+    eda_credentials:
+      - Test Org - EDA - AAP Event Credential
+      - Test Org - EDA - Generic Event Credential
+    # k8s_service_name: ""
+    decision_environment: Test Org - EDA - Custom Base DE
+    project: Test Org - EDA - Test Project
+    rulebook: webhook.yml
+    enabled: true
+    restart_policy: on-failure
+    restart_on_project_update: false
+    extra_vars:
+      message: Message from activation
+    log_level: error
+    # skip_audit_events: false
+    enable_persistence: false
+    # rule_engine_credential: Test Org - EDA - Persistent Store Credential
