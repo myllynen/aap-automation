@@ -12,7 +12,7 @@ from ansible.parsing.yaml.dumper import AnsibleDumper
 from ansible.utils.unsafe_proxy import wrap_var
 
 # May be used in infra.aap_configuration CaC but not exported or compared
-KEYS_TO_IGNORE = {'.*_id', 'password', 'slug', '.*token'}
+KEYS_TO_IGNORE = {'.*_id', 'password', '.*secret', 'slug', '.*token'}
 
 # Default and hidden values to ignore to prevent noise in output
 DEFAULTS_TO_IGNORE = (False, '', 0, '0', [], {}, None, '$encrypted$')
