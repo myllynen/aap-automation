@@ -72,6 +72,7 @@
         - gateway_proxy_url
         - gateway_token_name
         - AAP_DEPLOYMENT_TYPE
+        - NOTIFICATION_RSS_FEED_URL
 
       controller_execution_environments:
         - Control Plane Execution Environment
@@ -213,11 +214,13 @@
         cac_patch_yaml: "{{ config_merged | normalize_brackets | omit_deletions
                             | cac_patch(config_live_clean, config_repo_merged,
                                         include_credentials=reconcile_credentials) }}"
+      when: "'inconsistent' in config_diff.msg"
 
     - name: Display AAP CaC reconciliation patch
       no_log: "{{ aap_configuration_secure_logging | default(false) }}"
       ansible.builtin.debug:
         msg: "{{ cac_patch_yaml }}"
+      when: "'inconsistent' in config_diff.msg"
 
     - name: Set CaC removal variables
       no_log: "{{ aap_configuration_secure_logging | default(false) }}"
@@ -229,6 +232,7 @@
         label: "{{ item.key }}"
       when:
         - reconcile_config
+        - "'inconsistent' in config_diff.msg"
         - not item.key.endswith('_updates')
 
     - name: Reconcile AAP configuration - removals
@@ -239,6 +243,7 @@
         name: infra.aap_configuration.dispatch
       when:
         - reconcile_config and false
+        - "'inconsistent' in config_diff.msg"
         - config_item_removals | int > 0
 
     - name: Set CaC update variables
@@ -248,7 +253,9 @@
       loop: "{{ cac_patch_yaml | from_yaml | dict2items }}"
       loop_control:
         label: "{{ item.key }}"
-      when: reconcile_config
+      when:
+        - reconcile_config
+        - "'inconsistent' in config_diff.msg"
 
     - name: Reconcile AAP configuration - updates
       vars:
@@ -257,6 +264,7 @@
         name: infra.aap_configuration.dispatch
       when:
         - reconcile_config
+        - "'inconsistent' in config_diff.msg"
         - config_item_updates | int > 0
 
     - name: Fail on difference if requested
