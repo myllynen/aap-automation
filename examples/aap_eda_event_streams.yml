@@ -1,0 +1,36 @@
+---
+- name: Display configured AAP EDA event streams
+  hosts: all
+  connection: local
+  become: false
+  gather_facts: false
+  vars:
+    hostname: "{{ aap_hostname | regex_replace('^https?://', '') }}"
+
+    # These should come from vault
+    # use either or, prefer token
+    # username: "{{ aap_username }}"
+    # password: "{{ aap_password }}"
+    token: "{{ aap_token }}"
+
+  tasks:
+    - name: Get list of EDA event streams
+      ansible.builtin.set_fact:
+        #    host=hostname, username=username, password=password, verify_ssl=false,
+        aap_eda_event_streams: >-
+          {{ query('ansible.platform.gateway_api', 'api/eda/v1/event-streams/',
+                   host=hostname, oauth_token=token, verify_ssl=false,
+                   query_params={'order_by': 'name'},
+                   return_all=true, max_objects=10000) }}
+
+    - name: Display EDA event stream URLs and UUIDs
+      ansible.builtin.debug:
+        msg: |
+          Event Stream   : {{ item.id }} / {{ item.name }}
+          Type           : {{ item.event_stream_type | default('N/A') }}
+          Forward Events : {{ item.test_mode | default(false) }}
+          UUID           : {{ item.uuid }}
+          URL            : {{ item.url }}
+      loop: "{{ aap_eda_event_streams }}"
+      loop_control:
+        label: "{{ item.name }}"
