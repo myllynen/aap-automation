@@ -27,8 +27,8 @@
       ansible.builtin.debug:
         msg: |
           Event Stream   : {{ item.id }} / {{ item.name }}
-          Type           : {{ item.event_stream_type | default('N/A') }}
-          Forward Events : {{ item.test_mode | default(false) }}
+          Type           : {{ item.event_stream_type }}
+          Forward Events : {{ not item.test_mode }}
           UUID           : {{ item.uuid }}
           URL            : {{ item.url }}
       loop: "{{ aap_eda_event_streams }}"

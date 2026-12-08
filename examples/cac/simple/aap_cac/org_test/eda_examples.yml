@@ -15,7 +15,7 @@ eda_credentials_org_test_examples:
       host: https://{{ aap_hostname | regex_replace('^https?://', '') }}/api/controller/
       oauth_token: "{{ aap_token }}"
       verify_ssl: "{{ aap_validate_certs }}"
-      request_timeout: 10
+      request_timeout: '10'
 
   - name: Test Org - EDA - Automation Hub Container Registry
     organization: Test Org
