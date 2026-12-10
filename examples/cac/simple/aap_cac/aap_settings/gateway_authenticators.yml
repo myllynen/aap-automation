@@ -151,3 +151,25 @@ tbd_gateway_authenticators:
       # USERNAME_FIELD: email
       # ADDITIONAL_UNVERIFIED_ARGS:
       #   additional_field: some_value
+
+  - name: RHBK OAuth Bearer Token
+    type: ansible_base.authentication.authenticator_plugins.oauth_bearer
+    slug: rhbk_oauth_bearer
+    order: 7
+    enabled: false
+    create_objects: true
+    remove_users: true
+    configuration:
+      ISSUER_URL: https://rhbk.example.com/realms/aap
+      OIDC_ENDPOINT: https://rhbk.example.com/realms/aap
+      ID_KEY: sub
+      VERIFY_SSL: true
+      AUDIENCE: aap
+      GROUPS_CLAIM: groups
+      JWKS_CACHE_TIMEOUT: 3600
+      SCOPE_KEY: scope
+      READ_SCOPE_NAME: aap:read
+      WRITE_SCOPE_NAME: aap:write
+      ADDITIONAL_UNVERIFIED_ARGS: {}
+      ALLOWED_ALGORITHMS:
+        - RS256
