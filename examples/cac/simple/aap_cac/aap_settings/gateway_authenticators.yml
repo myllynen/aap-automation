@@ -28,7 +28,7 @@ gateway_authenticators:
       # BIND_DN: "{{ aap_ad_bind_username }}"
       # BIND_PASSWORD: "{{ aap_ad_bind_password }}"
       CONNECTION_OPTIONS: {}
-      # https://access.redhat.com/solutions/7093912
+      # https://access.redhat.com/kb/7093912
       GROUP_TYPE: ActiveDirectoryGroupType
       GROUP_TYPE_PARAMS:
         name_attr: cn

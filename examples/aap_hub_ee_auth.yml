@@ -50,8 +50,8 @@
         url: https://{{ hostname + item.pulp_href }}
         # url_username: "{{ username }}"
         # url_password: "{{ password }}"
+        # force_basic_auth: true
         validate_certs: false
-        force_basic_auth: true
         method: PATCH
         headers:
           Authorization: Bearer {{ token }}

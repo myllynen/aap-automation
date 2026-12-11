@@ -1,5 +1,5 @@
 ---
-# https://access.redhat.com/articles/7148460
+# https://access.redhat.com/kb/7148460
 - name: Clean up orphaned AAP hub content
   hosts: all
   connection: local
@@ -21,8 +21,8 @@
         url: https://{{ hostname }}/api/galaxy/pulp/api/v3/orphans/cleanup/
         # url_username: "{{ username }}"
         # url_password: "{{ password }}"
+        # force_basic_auth: true
         validate_certs: false
-        force_basic_auth: true
         method: POST
         headers:
           Authorization: Bearer {{ token }}

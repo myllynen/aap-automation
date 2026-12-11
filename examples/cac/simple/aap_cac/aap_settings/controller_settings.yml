@@ -36,7 +36,7 @@ controller_settings:
     ORG_ADMINS_CAN_SEE_ALL_USERS: false
     # NOTIFICATION_IP_ALLOW_LIST: []
     # PROXY_IP_ALLOWED_LIST: []
-    # https://access.redhat.com/articles/7112649
+    # https://access.redhat.com/kb/7112649
     # SUBSCRIPTIONS_CLIENT_ID: "{{ aap_redhat_client_id }}"
     # SUBSCRIPTIONS_CLIENT_SECRET: "{{ aap_redhat_client_secret }}"
 
