@@ -1,0 +1,76 @@
+---
+# https://access.redhat.com/kb/7150920
+- name: Clean up old EDA events and logs
+  hosts: all
+  connection: local
+  become: false
+  gather_facts: false
+  vars:
+    hostname: "{{ aap_hostname | regex_replace('^https?://', '') }}"
+
+    # These should come from vault
+    # use either or, prefer token
+    # username: "{{ aap_username }}"
+    # password: "{{ aap_password }}"
+    token: "{{ aap_token }}"
+
+    # https://redhat.atlassian.net/browse/AAP-105740
+    eda_cleanup_retention: P30D
+    eda_cleanup_tasks:
+      - rulebook_activations
+      - purge_all_logs
+
+  tasks:
+    - name: Get list of EDA rulebook activations
+      ansible.builtin.set_fact:
+        #    host=hostname, username=username, password=password, verify_ssl=false,
+        aap_eda_rulebook_activations: >-
+          {{ query('ansible.platform.gateway_api', 'api/eda/v1/activations/',
+                   host=hostname, oauth_token=token, verify_ssl=false,
+                   query_params={'order_by': 'name'},
+                   return_all=true, max_objects=10000) | map(attribute='name') }}
+      when:
+        - "'rulebook_activations' in eda_cleanup_tasks"
+        - aap_eda_rulebook_activations is not defined
+
+    - name: Clean up EDA rulebook activation logs
+      no_log: "{{ aap_configuration_secure_logging | default(false) }}"
+      ansible.builtin.uri:
+        url: https://{{ hostname }}/api/eda/v1/logs/purge/
+        # url_username: "{{ username }}"
+        # url_password: "{{ password }}"
+        # force_basic_auth: true
+        validate_certs: false
+        method: POST
+        headers:
+          Authorization: Bearer {{ token }}
+        body_format: json
+        body:
+          activation_names: "{{ aap_eda_rulebook_activations }}"
+          retention_duration: "{{ eda_cleanup_retention }}"
+          audit_trail: true
+        status_code:
+          - 202
+      changed_when: true
+      when: aap_eda_rulebook_activations | default([]) | length > 0
+
+    - name: Purge all EDA logs
+      no_log: "{{ aap_configuration_secure_logging | default(false) }}"
+      ansible.builtin.uri:
+        url: https://{{ hostname }}/api/eda/v1/logs/purge/
+        # url_username: "{{ username }}"
+        # url_password: "{{ password }}"
+        # force_basic_auth: true
+        validate_certs: false
+        method: POST
+        headers:
+          Authorization: Bearer {{ token }}
+        body_format: json
+        body:
+          retention_duration: "{{ eda_cleanup_retention }}"
+          purge-all-logs: true
+          audit_trail: true
+        status_code:
+          - 202
+      changed_when: true
+      when: "'purge_all_logs' in eda_cleanup_tasks"
