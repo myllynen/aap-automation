@@ -42,6 +42,17 @@ controller_templates_org_test_aap_maintenance:
     job_type: run
     job_slice_count: 1
 
+  - name: AAP Ops - EDA Cleanup
+    description: Clean up EDA logs
+    organization: Test Org
+    inventory: Test Org - EE localhost
+    project: Test Org - AAP Maintenance
+    playbook: examples/aap_eda_cleanup.yml
+    credentials:
+      - Test Org - AAP CaC Credential
+    job_type: run
+    job_slice_count: 1
+
 controller_schedules_org_test_aap_maintenance:
   - name: AAP Ops - Hub Cleanup
     description: Scheduled AAP hub cleanup
@@ -59,4 +70,13 @@ controller_schedules_org_test_aap_maintenance:
     job_type: run
     inventory: Test Org - EE localhost
     rrule: DTSTART;TZID=Europe/Helsinki:20260101T002000 RRULE:FREQ=DAILY;INTERVAL=1
+    enabled: true
+
+  - name: AAP Ops - EDA Cleanup
+    description: Scheduled AAP EDA cleanup
+    organization: Test Org
+    unified_job_template: AAP Ops - EDA Cleanup
+    job_type: run
+    inventory: Test Org - EE localhost
+    rrule: DTSTART;TZID=Europe/Helsinki:20260101T003000 RRULE:FREQ=DAILY;INTERVAL=1
     enabled: true
