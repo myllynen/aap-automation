@@ -11,6 +11,7 @@ gateway_settings_secure_logging: false
 # https://gateway.example.com/api/gateway/v1/settings/all/
 gateway_settings:
   allow_admins_to_set_insecure: false
+  allow_local_pat_creation: true
   custom_login_info: "{{ aap_welcome_text | default('Welcome to AAP!') }}"
   ## The logo file must use the data URI scheme:
   ##   convert orig-logo.png -transparent white logo.png
@@ -25,6 +26,7 @@ gateway_settings:
   # gateway_proxy_url: https://{{ aap_hostname | regex_replace('^https?://', '') }}:443
   gateway_proxy_url_ignore_cert: false
   idle_timeout: 15
+  jwks_refresh_cooldown_seconds: 60
   jwt_default_ttl_seconds: 300
   jwt_expiration_buffer_in_seconds: 15
   # jwt_private_key:
