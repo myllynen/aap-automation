@@ -85,7 +85,7 @@ hub_collection_remotes:
       - name: chocolatey.chocolatey
         version: '>=1.6.0'
       - name: kubernetes.core
-        version: '>=6.6.0'
+        version: '>=7.0.0'
       - name: microsoft.ad
         version: '>=1.12.1'
       - name: microsoft.iis
@@ -93,11 +93,11 @@ hub_collection_remotes:
       - name: microsoft.mecm
         version: '>=2.1.0'
       - name: redhat.leapp
-        version: '>=1.7.4'
+        version: '>=1.7.7'
       - name: redhat.openshift
         version: '>=6.0.0'
       - name: redhat.rhel_hardening_roles
-        version: '>=1.1.82'
+        version: '>=1.1.83'
       - name: redhat.rhel_idm
         version: '>=1.18.0'
       - name: redhat.rhel_system_roles
@@ -155,7 +155,7 @@ hub_collection_remotes:
       - name: community.crypto
         version: '>=2.26.9'
       - name: community.general
-        version: '>=11.4.9'
+        version: '>=11.4.10'
       # Required by recent community.general versions
       - name: community.library_inventory_filtering_v1
         version: '>=1.1.5'
