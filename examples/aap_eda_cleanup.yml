@@ -15,6 +15,7 @@
     token: "{{ aap_token }}"
 
     # https://redhat.atlassian.net/browse/AAP-105740
+    # https://redhat.atlassian.net/browse/AAPRFE-3336
     eda_cleanup_retention: P30D
     eda_cleanup_tasks:
       - rulebook_activations
