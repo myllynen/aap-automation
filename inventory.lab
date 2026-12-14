@@ -109,7 +109,7 @@ controller_license_file=/home/admin/aap_manifest.zip
 # https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/extend-assembly_deploying_ansible_mcp_server
 mcp_ignore_certificate_errors=False
 mcp_allow_write_operations=True
-mcp_extra_settings=[{"setting": "OAUTH2_ENABLED", "value": True}]
+mcp_extra_settings=[{"setting": "OAUTH2_ENABLED", "value": True}, {"setting": "SKILLS_ENABLED", "value": True}]
 
 # Metrics
 #automationmetrics_skip_install=True
@@ -191,10 +191,8 @@ eda_pg_host=aap-db.example.com
 eda_pg_database=eda
 eda_pg_username=admin
 eda_pg_password=Foobar_12
-eda_redis_username=eda
-eda_redis_password=Foobar_12
 
-eda_extra_settings=[{"setting": "ENHANCED_INPUT_VALIDATION_ENABLED", "value": True}]
+eda_extra_settings=[{"setting": "RULEBOOK_READINESS_TIMEOUT_SECONDS", "value": 60}, {"setting": "ENHANCED_INPUT_VALIDATION_ENABLED", "value": True}]
 # https://redhat.atlassian.net/browse/AAP-103764
 eda_safe_plugins=["ansible.eda.alertmanager", "ansible.eda.pg_listener", "ansible.eda.webhook"]
 
@@ -206,8 +204,8 @@ eda_safe_plugins=["ansible.eda.alertmanager", "ansible.eda.pg_listener", "ansibl
 #automationmetrics_pg_username=admin
 #automationmetrics_pg_password=Foobar_12
 #automationmetrics_controller_read_pg_host=aap-db.example.com
-#automationmetrics_controller_db=controller
-#automationmetrics_controller_pg_username=admin
+#automationmetrics_controller_read_pg_database=controller
+#automationmetrics_controller_read_pg_username=admin
 #automationmetrics_controller_read_pg_password=Foobar_12
 
 # AAP Lightspeed
