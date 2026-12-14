@@ -59,7 +59,7 @@ ee_list:
     build_steps:
       prepend_final:
         - COPY _build/configs/ansible.cfg /etc/ansible/ansible.cfg
-        - RUN ansible-galaxy collection install -p /usr/share/ansible/collections -vvv community.general
+        - RUN ansible-galaxy collection install -p /usr/share/ansible/collections -vvv 'community.general:<12.0.0'
         # - RUN ansible-galaxy collection install -p /usr/share/ansible/collections -vvv community.windows
         # - RUN ansible-galaxy collection install -p /usr/share/ansible/collections -vvv infra.windows_ops
         - RUN ansible-galaxy collection install -p /usr/share/ansible/collections -vvv infra.aap_configuration

@@ -67,7 +67,8 @@ ee_list:
           - ~^(?!iputils).*
       galaxy:
         collections:
-          - community.general
+          - name: community.general
+            version: '<12.0.0'
           # - community.windows
           # - infra.windows_ops
           - infra.aap_configuration

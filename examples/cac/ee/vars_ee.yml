@@ -81,7 +81,8 @@ ee_list_old:
           # - infra.aap_utilities
           # - infra.ee_utilities
           # - infra.windows_ops
-          - community.general
+          - name: community.general
+            version: '<12.0.0'
           # - community.windows
           # - containers.podman
           - myllynen.rhel_ansible_roles
@@ -157,7 +158,8 @@ ee_list:
           # - infra.aap_utilities
           # - infra.ee_utilities
           - infra.windows_ops
-          - community.general
+          - name: community.general
+            version: '<14.0.0'
           - community.windows
           - containers.podman
           - myllynen.rhel_ansible_roles
