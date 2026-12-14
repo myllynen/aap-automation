@@ -110,7 +110,8 @@
         dir_input: "{{ false if item.endswith('yml') else true }}"
         # Remove if not using environment-specific variables
         env_content: "{{ ['aap_env/' + aap_env] }}"
-      no_log: "{{ aap_configuration_secure_logging | default(false) }}"
+        set_no_log: "{{ ansible_verbosity > 0 or tower_job_id is defined }}"
+      no_log: "{{ aap_configuration_secure_logging | default(false) or set_no_log }}"
       ansible.builtin.include_vars:
         dir: "{{ (config_basedir + '/' + item) if dir_input else omit }}"
         depth: "{{ config_depth if config_depth is defined and dir_input else omit }}"
