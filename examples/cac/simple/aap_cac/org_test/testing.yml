@@ -73,6 +73,8 @@ controller_templates_org_test_testing:
     #   - Test Org - Machine Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: true
+    timeout: 600
     verbosity: 0
     # instance_groups:
     #   - Test Org - Instance Group - Common
@@ -91,6 +93,8 @@ controller_templates_org_test_testing:
       - Test Org - Machine Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: true
+    timeout: 600
     limit: dev
     verbosity: 0
     extra_vars:
@@ -112,6 +116,8 @@ controller_templates_org_test_testing:
       - Test Org - Machine Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: true
+    timeout: 600
     limit: dev
     verbosity: 0
     # instance_groups:

@@ -30,6 +30,8 @@ controller_templates_org_test_aap_maintenance:
       - Test Org - AAP CaC Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: false
+    timeout: 600
 
   - name: AAP Ops - Hub Sync
     description: Sync AAP collection repositories and EE registries
@@ -41,6 +43,8 @@ controller_templates_org_test_aap_maintenance:
       - Test Org - AAP CaC Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: false
+    timeout: 600
 
   - name: AAP Ops - EDA Cleanup
     description: Clean up EDA logs
@@ -52,6 +56,8 @@ controller_templates_org_test_aap_maintenance:
       - Test Org - AAP CaC Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: false
+    timeout: 600
 
 controller_schedules_org_test_aap_maintenance:
   - name: AAP Ops - Hub Cleanup

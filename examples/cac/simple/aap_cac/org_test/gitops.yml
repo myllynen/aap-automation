@@ -46,6 +46,8 @@ controller_templates_org_test_gitops:
       - Test Org - AAP CaC Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: false
+    timeout: 600
     extra_vars:
       aap_env: "{{ aap_env }}"
       ee_playbook_execute: /aap_config_apply.yml
@@ -69,6 +71,8 @@ controller_templates_org_test_gitops:
       - Test Org - AAP CaC Credential
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: false
+    timeout: 600
     extra_vars:
       ee_playbook_execute: /aap_config_diff.yml
       export_aap_configuration: true

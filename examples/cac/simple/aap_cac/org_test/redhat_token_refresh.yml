@@ -31,6 +31,8 @@ controller_templates_org_test_redhat_token:
       - Test Org - Red Hat Automation Hub
     job_type: run
     job_slice_count: 1
+    allow_simultaneous: false
+    timeout: 600
 
 controller_schedules_org_test_redhat_token:
   - name: AAP Ops - Refresh Red Hat Token
