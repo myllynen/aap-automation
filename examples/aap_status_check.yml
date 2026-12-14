@@ -28,11 +28,9 @@
     # Statuses to allow
     status_verify_expect:
       - good
-      - degraded
 
     # Components to ignore
-    status_verify_ignore:
-      - redis
+    status_verify_ignore: []
 
     #
     # Ping external services
