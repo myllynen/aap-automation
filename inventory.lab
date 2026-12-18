@@ -85,7 +85,7 @@ bundle_dir='{{ lookup("ansible.builtin.env", "PWD") }}/bundle'
 #registry_password=your-rhn-password
 
 # Certificates
-# https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/install-general_variables
+# https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/install-con_using_custom_tls_certificates
 #custom_ca_cert=/tmp/ca.crt
 # To manually provide certificates for services,
 # set the corresponding *_{,pg,redis}_{cert,key}
