@@ -64,15 +64,15 @@ hub_collection_remotes:
     rate_limit: 8
     requirements:
       - name: ansible.controller
-        version: '>=4.8.15'
+        version: '>=4.8.16'
       - name: ansible.eda
         version: '>=2.13.0'
       - name: ansible.hub
         version: '>=1.1.2'
       - name: ansible.mcp
-        version: '>=1.1.0'
+        version: '>=1.1.1'
       - name: ansible.platform
-        version: '>=2.7.20260930'
+        version: '>=2.7.20261215'
       - name: ansible.posix
         version: '>=2.2.2'
       # Must include the bundle requirement
@@ -125,9 +125,9 @@ hub_collection_remotes:
       - name: ansible.mcp_builder
         version: '>=1.0.3'
       - name: infra.aap_configuration
-        version: '>=4.12.0'
+        version: '>=4.13.0'
       - name: infra.aap_configuration_extended
-        version: '>=4.13.2'
+        version: '>=4.13.3'
       - name: infra.aap_utilities
         version: '>=4.1.0'
       - name: infra.ee_utilities
