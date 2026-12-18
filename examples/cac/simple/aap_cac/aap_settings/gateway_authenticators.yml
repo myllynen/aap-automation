@@ -138,16 +138,15 @@ tbd_gateway_authenticators:
 
   - name: Azure Active Directory
     type: ansible_base.authentication.authenticator_plugins.azuread
-    slug: azure-ad
+    slug: "{{ aap_azure_ad_uuid | default('changeme') }}"
     order: 6
     enabled: false
     create_objects: true
     remove_users: true
     configuration:
-      CALLBACK_URL: https://{{ aap_hostname | regex_replace('^https?://', '') }}/api/gateway/social/complete/{{ aap_azure_ad_uuid | default('changeme') }}/
-      GROUPS_CLAIM: groups
       KEY: "{{ aap_azure_ad_client_key | default('changeme') }}"
       SECRET: "{{ aap_azure_ad_client_secret | default('changeme') }}"
+      GROUPS_CLAIM: groups
       # USERNAME_FIELD: email
       # ADDITIONAL_UNVERIFIED_ARGS:
       #   additional_field: some_value
